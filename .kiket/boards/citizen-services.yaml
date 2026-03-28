@@ -1,0 +1,37 @@
+model_version: "1.0"
+board:
+  id: citizen_services_board
+  name: Citizen Services Board
+
+columns:
+  - id: incoming
+    name: Incoming
+    states: [received, triage]
+    color: secondary
+  - id: active
+    name: Active
+    states: [investigation, in_progress, preparation]
+    color: primary
+    wip_limit: 15
+  - id: review
+    name: Review & Approval
+    states: [review, approval]
+    color: warning
+    wip_limit: 8
+  - id: outgoing
+    name: Released
+    states: [released]
+    color: success
+  - id: closed
+    name: Closed
+    states: [closed]
+    color: dark
+
+card_template:
+  show_avatar: true
+  show_priority: true
+  show_labels: true
+  show_due_date: true
+
+swimlanes:
+  enabled: false

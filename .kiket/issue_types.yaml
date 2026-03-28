@@ -1,0 +1,17 @@
+model_version: "1.0"
+issue_types:
+  - key: Task
+    label: Service Request
+    color_variant: primary
+    icon_name: inbox
+    allow_children: true
+  - key: Bug
+    label: Complaint / Investigation
+    color_variant: danger
+    icon_name: exclamation-circle
+    allow_children: false
+  - key: Epic
+    label: Program / Initiative
+    color_variant: info
+    icon_name: building
+    allow_children: true

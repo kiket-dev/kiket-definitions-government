@@ -1,0 +1,138 @@
+model_version: "1.0"
+workflow:
+  id: citizen_services
+  name: Citizen Services Workflow
+  version: 1.0.0
+  description: Track citizen requests, FOIA submissions, complaints, and government service delivery.
+
+states:
+  received:
+    type: initial
+    category: pending
+    metadata:
+      label: Received
+      color: secondary
+      icon: inbox
+      description: Request received and awaiting triage
+  triage:
+    type: active
+    category: active
+    metadata:
+      label: Triage
+      color: info
+      icon: funnel
+      description: Classifying request type and priority
+    sla:
+      warning: "24h"
+      breach: "48h"
+      business_hours: true
+  investigation:
+    type: active
+    category: active
+    metadata:
+      label: Investigation
+      color: warning
+      icon: search
+      description: Investigating request or complaint
+  review:
+    type: active
+    category: review
+    metadata:
+      label: Under Review
+      color: primary
+      icon: eye
+      description: Document review and redaction
+    required_documents:
+      - key: response_draft
+        label: Response Draft
+        category: compliance
+        required: true
+        accept: "application/pdf,.docx"
+  in_progress:
+    type: active
+    category: active
+    metadata:
+      label: In Progress
+      color: success
+      icon: gear
+      description: Actively being processed
+  preparation:
+    type: active
+    category: active
+    metadata:
+      label: Preparation
+      color: info
+      icon: clipboard
+      description: Preparing documentation or deliverables
+  approval:
+    type: approval
+    category: review
+    metadata:
+      label: Pending Approval
+      color: warning
+      icon: shield-check
+      description: Awaiting supervisor approval
+    approval:
+      required: 1
+      approvers:
+        - role: supervisor
+  released:
+    type: active
+    category: active
+    metadata:
+      label: Released
+      color: success
+      icon: send
+      description: Response sent to requestor
+  closed:
+    type: final
+    category: completed
+    metadata:
+      label: Closed
+      color: dark
+      icon: check-circle
+      description: Request completed and archived
+
+transitions:
+  - from: received
+    to: triage
+    name: Begin Triage
+  - from: triage
+    to: investigation
+    name: Investigate
+  - from: triage
+    to: in_progress
+    name: Process Directly
+  - from: triage
+    to: review
+    name: Send to Review
+  - from: investigation
+    to: review
+    name: Submit Findings
+  - from: investigation
+    to: closed
+    name: Close — No Action Required
+  - from: review
+    to: approval
+    name: Submit for Approval
+  - from: review
+    to: investigation
+    name: Return for Investigation
+  - from: in_progress
+    to: review
+    name: Submit for Review
+  - from: in_progress
+    to: closed
+    name: Complete
+  - from: preparation
+    to: review
+    name: Submit for Review
+  - from: approval
+    to: released
+    name: Approve & Release
+  - from: approval
+    to: review
+    name: Return for Revision
+  - from: released
+    to: closed
+    name: Archive

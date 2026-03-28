@@ -1,0 +1,62 @@
+model_version: "1.0"
+project:
+  key: GOVSVC
+  name: Government Services
+  version: 1.0.0
+  description: Citizen services and FOIA request management with audit trails, document workflows, and compliance reporting.
+
+  team:
+    roles:
+      - name: case_manager
+        description: Case manager handling citizen requests
+      - name: reviewer
+        description: Reviewer for document redaction and approval
+      - name: supervisor
+        description: Supervisor for escalations and final approval
+      - name: records_officer
+        description: Records officer for FOIA compliance
+
+  extensions:
+    required: []
+    optional:
+      - email
+      - time-tracking
+
+  seed_data:
+    issues:
+      - title: "FOIA Request #2024-0847 — Budget allocation records"
+        description: "Request for FY2024 departmental budget allocation records including line-item expenditures and contractor payments."
+        issue_type: Task
+        status: received
+        priority: medium
+        labels: [foia, budget, records-request]
+      - title: "Citizen complaint — Permit processing delay"
+        description: "Citizen reports 90+ day delay in building permit application #BP-2024-1293. Requesting status update and expedited review."
+        issue_type: Bug
+        status: investigation
+        priority: high
+        labels: [complaint, permits]
+      - title: "FOIA Request #2024-0851 — Environmental impact assessments"
+        description: "Request for all environmental impact assessments conducted in District 7 during 2023-2024. May require inter-agency consultation."
+        issue_type: Task
+        status: review
+        priority: medium
+        labels: [foia, environmental]
+      - title: "Public records digitization — Archives Q3 batch"
+        description: "Digitize and index Q3 batch of public records from physical archives. Estimated 2,400 pages requiring OCR and metadata tagging."
+        issue_type: Epic
+        status: in_progress
+        priority: low
+        labels: [digitization, archives]
+      - title: "Whistleblower report — Contract irregularities"
+        description: "Anonymous report of potential irregularities in vendor contract #VC-2024-0093. Requires confidential investigation and chain of custody documentation."
+        issue_type: Bug
+        status: received
+        priority: critical
+        labels: [whistleblower, confidential, investigation]
+      - title: "Annual compliance audit preparation"
+        description: "Prepare documentation package for annual compliance audit. Gather audit trail exports, access logs, and policy attestations."
+        issue_type: Epic
+        status: preparation
+        priority: high
+        labels: [audit, compliance, annual-review]

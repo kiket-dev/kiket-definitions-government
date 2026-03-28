@@ -1,0 +1,50 @@
+model_version: "1.0"
+intake_form:
+  key: foia-request
+  name: FOIA Request
+  slug: foia-request
+  description: Submit a Freedom of Information Act request for government records.
+
+settings:
+  submit_label: Submit FOIA Request
+  require_auth: false
+  notify_on_submission: true
+  captcha_enabled: true
+  rate_limit: 20
+  default_issue_type: Task
+  default_status: received
+
+fields:
+  - id: requestor_name
+    type: string
+    label: Your Name
+    required: true
+    placeholder: "Full name"
+  - id: requestor_email
+    type: email
+    label: Email Address
+    required: true
+    placeholder: "you@example.com"
+  - id: records_description
+    type: markdown
+    label: Description of Records Requested
+    required: true
+    placeholder: "Describe the records you are requesting as specifically as possible..."
+    maps_to: description
+  - id: date_range
+    type: string
+    label: Date Range (if applicable)
+    required: false
+    placeholder: "e.g. January 2023 - December 2024"
+  - id: preferred_format
+    type: enum
+    label: Preferred Format
+    required: false
+    options:
+      - Electronic (PDF)
+      - Paper copies
+      - No preference
+  - id: fee_waiver
+    type: boolean
+    label: Request fee waiver
+    required: false
